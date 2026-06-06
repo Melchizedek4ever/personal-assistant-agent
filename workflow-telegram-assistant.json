@@ -1,0 +1,455 @@
+{
+    "updatedAt":  "2026-06-06T17:50:16.372Z",
+    "createdAt":  "2026-05-27T14:56:21.989Z",
+    "id":  "BzggI1A7Do7QArcG",
+    "name":  "01 - Telegram Personal Assistant",
+    "description":  null,
+    "active":  false,
+    "isArchived":  false,
+    "nodes":  [
+                  {
+                      "id":  "6469470d-030c-4968-9dd6-681fd884c49c",
+                      "name":  "Overview",
+                      "parameters":  {
+                                         "color":  5,
+                                         "content":  "## Personal Assistant - Phase 2\nUpgraded: 2026-06-06\n\nLLM: GPT-4o-mini (n8n free credits)\nInterface: Telegram\nMemory: 20-message buffer per chat_id\n\nTools (all free):\n- Gmail: read + send emails\n- Wikipedia: fact lookup\n- Calculator: math\n\nComing next: Google Calendar, Supabase vector memory",
+                                         "width":  400,
+                                         "height":  260
+                                     },
+                      "type":  "n8n-nodes-base.stickyNote",
+                      "position":  [
+                                       128,
+                                       16
+                                   ],
+                      "typeVersion":  1
+                  },
+                  {
+                      "id":  "f57d564e-c3bf-4583-bdb4-60faf48b6e39",
+                      "name":  "Note - Trigger",
+                      "parameters":  {
+                                         "color":  6,
+                                         "content":  "STEP 1 - RECEIVE\nListens for all Telegram messages.\n\nCredential: Telegram Bot\nOutputs: message.text, message.chat.id\n\nRequires BotFather privacy = DISABLED",
+                                         "width":  200
+                                     },
+                      "type":  "n8n-nodes-base.stickyNote",
+                      "position":  [
+                                       592,
+                                       0
+                                   ],
+                      "typeVersion":  1
+                  },
+                  {
+                      "id":  "ba23380c-8c11-4240-b729-ab98cfac2f23",
+                      "name":  "Note - Typing",
+                      "parameters":  {
+                                         "color":  7,
+                                         "content":  "STEP 2 - UX\nShows typing bubble immediately.\nDisappears after ~5 seconds.",
+                                         "width":  200,
+                                         "height":  110
+                                     },
+                      "type":  "n8n-nodes-base.stickyNote",
+                      "position":  [
+                                       848,
+                                       -16
+                                   ],
+                      "typeVersion":  1
+                  },
+                  {
+                      "id":  "2495ee1e-8b72-48fb-987b-98115df093bd",
+                      "name":  "Note - Agent",
+                      "parameters":  {
+                                         "color":  4,
+                                         "content":  "STEP 3 - THINK\nGPT-4o-mini + tools + memory.\n\nModel: gpt-4o-mini\nCredential: n8n free OpenAI API credits\nTemp: 0.7 | Max tokens: 1024\n\nTools: Gmail read, Gmail send,\nCalculator, Wikipedia Search",
+                                         "width":  300,
+                                         "height":  220
+                                     },
+                      "type":  "n8n-nodes-base.stickyNote",
+                      "position":  [
+                                       1088,
+                                       -80
+                                   ],
+                      "typeVersion":  1
+                  },
+                  {
+                      "id":  "3d05902e-8792-40b7-8bb5-303f6c9e477a",
+                      "name":  "Note - Reply",
+                      "parameters":  {
+                                         "color":  6,
+                                         "content":  "STEP 4 - REPLY\nSends response back to Telegram.\n\nParse mode: Markdown\nIf parse errors appear, remove Markdown from Additional Fields.",
+                                         "width":  220
+                                     },
+                      "type":  "n8n-nodes-base.stickyNote",
+                      "position":  [
+                                       1480,
+                                       -16
+                                   ],
+                      "typeVersion":  1
+                  },
+                  {
+                      "id":  "e72f9388-08ae-4370-bef7-da1846c3954e",
+                      "name":  "Note - Memory",
+                      "parameters":  {
+                                         "color":  2,
+                                         "content":  "MEMORY\nWindow Buffer - last 20 messages per chat_id\n\nTo upgrade to Supabase vector memory:\n1. Add Supabase credential in n8n Settings\n2. Replace with Memory Supabase Vector Store node\n3. Set table: agent_memory, session key: chat_id",
+                                         "width":  360,
+                                         "height":  180
+                                     },
+                      "type":  "n8n-nodes-base.stickyNote",
+                      "position":  [
+                                       1152,
+                                       720
+                                   ],
+                      "typeVersion":  1
+                  },
+                  {
+                      "id":  "note-tools-001a-bbbb-ccccddddeeee",
+                      "name":  "Note - Tools",
+                      "parameters":  {
+                                         "color":  3,
+                                         "content":  "TOOLS - all free, no extra API keys needed\n\nGet Recent Emails: last 5 Gmail msgs\n  AI passes optional search query\n\nSend Email: Gmail send\n  AI fills: to, subject, body\n\nCalculator: math (built-in)\n\nWikipedia: facts (built-in)\n\nTo add Google Calendar:\n1. Create Google Calendar OAuth2 credential\n2. Add googleCalendar node as ai_tool",
+                                         "width":  400,
+                                         "height":  240
+                                     },
+                      "type":  "n8n-nodes-base.stickyNote",
+                      "position":  [
+                                       560,
+                                       720
+                                   ],
+                      "typeVersion":  1
+                  },
+                  {
+                      "id":  "80e7164b-6b97-4e29-ae1a-027c3bcfa828",
+                      "name":  "Telegram Trigger",
+                      "parameters":  {
+                                         "updates":  [
+                                                         "message"
+                                                     ],
+                                         "additionalFields":  {
+
+                                                              }
+                                     },
+                      "webhookId":  "personal-assistant-v1",
+                      "type":  "n8n-nodes-base.telegramTrigger",
+                      "position":  [
+                                       416,
+                                       368
+                                   ],
+                      "typeVersion":  1.1
+                  },
+                  {
+                      "id":  "0dd8f356-bbf1-4a09-9809-f8de36652bb6",
+                      "name":  "Typing Indicator",
+                      "parameters":  {
+                                         "operation":  "sendAction",
+                                         "resource":  "chat"
+                                     },
+                      "webhookId":  "2167fb5e-2949-4c2d-9663-461f0a7ad712",
+                      "type":  "n8n-nodes-base.telegram",
+                      "position":  [
+                                       912,
+                                       192
+                                   ],
+                      "typeVersion":  1.2
+                  },
+                  {
+                      "id":  "17e6778a-1a8b-4979-bf59-c13f421f2137",
+                      "name":  "AI Agent",
+                      "parameters":  {
+                                         "agent":  "conversationalAgent",
+                                         "promptType":  "define",
+                                         "options":  {
+                                                         "systemMessage":  "=You are Ezra\u0027s personal AI assistant on Telegram. Be smart, concise, helpful, and proactive.\n\nYou have these tools - use them automatically when relevant:\n- get_recent_emails: Reads Ezra\u0027s recent Gmail. Use for anything email/inbox related. Accepts optional search query.\n- send_email: Sends email from Ezra\u0027s Gmail. Always confirm recipient, subject, and body before sending.\n- calculator: Evaluates math. Use for any arithmetic or calculations.\n- wikipedia_search: Looks up facts, people, places, concepts. Use for research and factual questions.\n\nRules:\n- Use **bold** for emphasis, dashes for bullet points\n- Keep replies under 200 words unless asked for more\n- Never use headers (#, ##) - Telegram renders them poorly\n- For irreversible actions (sending email), confirm details first\n- When using a tool, briefly say so (e.g. Checking your inbox...)\n- Be honest when something is beyond your knowledge\n\nContext:\nToday: {{ $now.toFormat(\u0027EEEE, MMMM d yyyy\u0027) }}\nTime: {{ $now.toFormat(\u0027HH:mm\u0027) }} WAT (UTC+1)\nUser: Ezra Kewa, Nigeria"
+                                                     },
+                                         "text":  "={{ $(\u0027Telegram Trigger\u0027).item.json.message.text }}"
+                                     },
+                      "type":  "@n8n/n8n-nodes-langchain.agent",
+                      "position":  [
+                                       1136,
+                                       192
+                                   ],
+                      "typeVersion":  1.7
+                  },
+                  {
+                      "id":  "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+                      "name":  "OpenAI GPT-4o-mini",
+                      "parameters":  {
+                                         "options":  {
+                                                         "maxTokens":  1024,
+                                                         "temperature":  0.7
+                                                     },
+                                         "model":  "gpt-4o-mini"
+                                     },
+                      "credentials":  {
+                                          "openAiApi":  {
+                                                            "id":  "1B2HYBAwW0zmrfmu",
+                                                            "name":  "n8n free OpenAI API credits"
+                                                        }
+                                      },
+                      "type":  "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+                      "position":  [
+                                       1152,
+                                       496
+                                   ],
+                      "typeVersion":  1
+                  },
+                  {
+                      "id":  "1244b9b4-2015-440d-bdac-7e113d256895",
+                      "name":  "Window Buffer Memory",
+                      "parameters":  {
+                                         "sessionKey":  "={{ $(\u0027Telegram Trigger\u0027).item.json.message.chat.id }}",
+                                         "sessionIdType":  "customKey",
+                                         "contextWindowLength":  20
+                                     },
+                      "type":  "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+                      "position":  [
+                                       1296,
+                                       496
+                                   ],
+                      "typeVersion":  1.3
+                  },
+                  {
+                      "id":  "b2c3d4e5-f6a7-8901-bcde-f12345678901",
+                      "name":  "Calculator",
+                      "parameters":  {
+
+                                     },
+                      "type":  "@n8n/n8n-nodes-langchain.toolCalculator",
+                      "position":  [
+                                       880,
+                                       496
+                                   ],
+                      "typeVersion":  1
+                  },
+                  {
+                      "id":  "c3d4e5f6-a7b8-9012-cdef-123456789012",
+                      "name":  "Wikipedia Search",
+                      "parameters":  {
+
+                                     },
+                      "type":  "@n8n/n8n-nodes-langchain.toolWikipedia",
+                      "position":  [
+                                       1008,
+                                       496
+                                   ],
+                      "typeVersion":  1
+                  },
+                  {
+                      "id":  "d4e5f6a7-b8c9-0123-defa-234567890123",
+                      "name":  "Get Recent Emails",
+                      "parameters":  {
+                                         "toolDescription":  "Fetches recent emails from Ezra\u0027s Gmail inbox. Accepts optional Gmail search query (e.g. is:unread, from:boss@company.com, subject:invoice). Returns up to 5 messages.",
+                                         "resource":  "message",
+                                         "limit":  5,
+                                         "filters":  {
+                                                         "q":  "={{ $fromAI(\u0027search_query\u0027, \u0027Optional Gmail search query. Leave blank for 5 most recent emails.\u0027, \u0027\u0027) }}"
+                                                     },
+                                         "returnAll":  false,
+                                         "descriptionType":  "manual",
+                                         "options":  {
+
+                                                     },
+                                         "operation":  "getAll"
+                                     },
+                      "credentials":  {
+                                          "gmailOAuth2":  {
+                                                              "id":  "kyFsafcTeiRoFkw0",
+                                                              "name":  "Gmail account"
+                                                          }
+                                      },
+                      "type":  "n8n-nodes-base.gmail",
+                      "position":  [
+                                       624,
+                                       496
+                                   ],
+                      "typeVersion":  2.1,
+                      "webhookId":  "cbf08478-aa3e-4444-85c3-7e8eae054b94"
+                  },
+                  {
+                      "id":  "e5f6a7b8-c9d0-1234-efab-345678901234",
+                      "name":  "Send Email",
+                      "parameters":  {
+                                         "message":  "={{ $fromAI(\u0027body\u0027, \u0027Plain text email body\u0027) }}",
+                                         "toList":  "={{ $fromAI(\u0027to\u0027, \u0027Recipient email address\u0027) }}",
+                                         "options":  {
+
+                                                     },
+                                         "toolDescription":  "Sends an email from Ezra\u0027s Gmail. Requires recipient address, subject, and body. Always confirm these with Ezra before calling.",
+                                         "emailType":  "text",
+                                         "operation":  "send",
+                                         "subject":  "={{ $fromAI(\u0027subject\u0027, \u0027Email subject line\u0027) }}",
+                                         "resource":  "message",
+                                         "descriptionType":  "manual"
+                                     },
+                      "credentials":  {
+                                          "gmailOAuth2":  {
+                                                              "id":  "kyFsafcTeiRoFkw0",
+                                                              "name":  "Gmail account"
+                                                          }
+                                      },
+                      "type":  "n8n-nodes-base.gmail",
+                      "position":  [
+                                       752,
+                                       496
+                                   ],
+                      "typeVersion":  2.1,
+                      "webhookId":  "43a4e179-a3f3-4618-9184-cdc0460d828b"
+                  },
+                  {
+                      "id":  "cd223e50-04bf-408e-a424-97898dc2c440",
+                      "name":  "Send Reply",
+                      "parameters":  {
+                                         "chatId":  "={{ $(\u0027Telegram Trigger\u0027).item.json.message.chat.id }}",
+                                         "additionalFields":  {
+                                                                  "parse_mode":  "Markdown"
+                                                              },
+                                         "text":  "={{ $json.output }}"
+                                     },
+                      "webhookId":  "d1621f01-8f2a-4dab-aa41-03c6d920d281",
+                      "type":  "n8n-nodes-base.telegram",
+                      "position":  [
+                                       1488,
+                                       192
+                                   ],
+                      "typeVersion":  1.2
+                  }
+              ],
+    "connections":  {
+                        "Wikipedia Search":  {
+                                                 "ai_tool":  [
+                                                                 [
+                                                                     {
+                                                                         "node":  "AI Agent",
+                                                                         "type":  "ai_tool",
+                                                                         "index":  0
+                                                                     }
+                                                                 ]
+                                                             ]
+                                             },
+                        "Telegram Trigger":  {
+                                                 "main":  [
+                                                              [
+                                                                  {
+                                                                      "node":  "Typing Indicator",
+                                                                      "type":  "main",
+                                                                      "index":  0
+                                                                  }
+                                                              ]
+                                                          ]
+                                             },
+                        "Typing Indicator":  {
+                                                 "main":  [
+                                                              [
+                                                                  {
+                                                                      "node":  "AI Agent",
+                                                                      "type":  "main",
+                                                                      "index":  0
+                                                                  }
+                                                              ]
+                                                          ]
+                                             },
+                        "Send Email":  {
+                                           "ai_tool":  [
+                                                           [
+                                                               {
+                                                                   "node":  "AI Agent",
+                                                                   "type":  "ai_tool",
+                                                                   "index":  0
+                                                               }
+                                                           ]
+                                                       ]
+                                       },
+                        "Calculator":  {
+                                           "ai_tool":  [
+                                                           [
+                                                               {
+                                                                   "node":  "AI Agent",
+                                                                   "type":  "ai_tool",
+                                                                   "index":  0
+                                                               }
+                                                           ]
+                                                       ]
+                                       },
+                        "OpenAI GPT-4o-mini":  {
+                                                   "ai_languageModel":  [
+                                                                            [
+                                                                                {
+                                                                                    "node":  "AI Agent",
+                                                                                    "type":  "ai_languageModel",
+                                                                                    "index":  0
+                                                                                }
+                                                                            ]
+                                                                        ]
+                                               },
+                        "AI Agent":  {
+                                         "main":  [
+                                                      [
+                                                          {
+                                                              "node":  "Send Reply",
+                                                              "type":  "main",
+                                                              "index":  0
+                                                          }
+                                                      ]
+                                                  ]
+                                     },
+                        "Get Recent Emails":  {
+                                                  "ai_tool":  [
+                                                                  [
+                                                                      {
+                                                                          "node":  "AI Agent",
+                                                                          "type":  "ai_tool",
+                                                                          "index":  0
+                                                                      }
+                                                                  ]
+                                                              ]
+                                              },
+                        "Window Buffer Memory":  {
+                                                     "ai_memory":  [
+                                                                       [
+                                                                           {
+                                                                               "node":  "AI Agent",
+                                                                               "type":  "ai_memory",
+                                                                               "index":  0
+                                                                           }
+                                                                       ]
+                                                                   ]
+                                                 }
+                    },
+    "settings":  {
+                     "executionOrder":  "v1",
+                     "binaryMode":  "separate"
+                 },
+    "staticData":  null,
+    "meta":  {
+
+             },
+    "pinData":  {
+
+                },
+    "versionId":  "a29318f7-0fc1-46d8-92f0-c16957533429",
+    "activeVersionId":  null,
+    "versionCounter":  10,
+    "triggerCount":  0,
+    "shared":  [
+                   {
+                       "updatedAt":  "2026-05-27T14:56:21.991Z",
+                       "createdAt":  "2026-05-27T14:56:21.991Z",
+                       "role":  "workflow:owner",
+                       "workflowId":  "BzggI1A7Do7QArcG",
+                       "projectId":  "Xwgureb5ypOLO5Rl",
+                       "project":  {
+                                       "updatedAt":  "2026-04-11T16:13:18.715Z",
+                                       "createdAt":  "2026-04-11T16:13:12.638Z",
+                                       "id":  "Xwgureb5ypOLO5Rl",
+                                       "name":  "Ezra Kewa \u003cezrakewa3@gmail.com\u003e",
+                                       "type":  "personal",
+                                       "icon":  null,
+                                       "description":  null,
+                                       "creatorId":  "24da0b72-f772-4027-bb82-61a388adfce8"
+                                   }
+                   }
+               ],
+    "tags":  [
+
+             ],
+    "activeVersion":  null
+}
